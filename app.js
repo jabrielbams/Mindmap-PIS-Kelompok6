@@ -215,29 +215,47 @@
 
   // ─── OVERLAP RESOLVER ─────────────────────────
   function resolveOverlaps(map) {
-    const allNodes = Object.values(map);
-    const columns = {};
-    allNodes.forEach((node) => {
-      const col = Math.round(node.x / 10) * 10;
-      if (!columns[col]) columns[col] = [];
-      columns[col].push(node);
-    });
-
+    const visibleNodes = Object.values(map).filter((node) => isNodeVisible(node));
     const V_PADDING = 18;
-    Object.values(columns).forEach((colNodes) => {
-      if (colNodes.length < 2) return;
-      colNodes.sort((a, b) => a.y - b.y);
-      for (let i = 1; i < colNodes.length; i++) {
-        const prev = colNodes[i - 1];
-        const curr = colNodes[i];
-        const minDist = prev._h / 2 + V_PADDING + curr._h / 2;
-        const actualDist = curr.y - prev.y;
-        if (actualDist < minDist) {
-          const shift = minDist - actualDist;
-          shiftSubtree(curr, shift);
+    const H_PADDING = 14;
+    const MAX_PASSES = 12;
+
+    for (let pass = 0; pass < MAX_PASSES; pass++) {
+      let moved = false;
+      visibleNodes.sort((a, b) => a.y - b.y || a.x - b.x);
+
+      for (let i = 0; i < visibleNodes.length; i++) {
+        const upper = visibleNodes[i];
+        for (let j = i + 1; j < visibleNodes.length; j++) {
+          const lower = visibleNodes[j];
+          if (isAncestor(upper, lower, map) || isAncestor(lower, upper, map)) {
+            continue;
+          }
+
+          const horizontalGap = Math.abs(upper.x - lower.x);
+          const minHorizontalGap = (upper._w + lower._w) / 2 + H_PADDING;
+          if (horizontalGap >= minHorizontalGap) continue;
+
+          const verticalGap = lower.y - upper.y;
+          const minVerticalGap = (upper._h + lower._h) / 2 + V_PADDING;
+          if (verticalGap >= minVerticalGap) continue;
+
+          const shift = minVerticalGap - verticalGap;
+          shiftSubtree(lower, shift);
+          moved = true;
         }
       }
-    });
+      if (!moved) break;
+    }
+  }
+
+  function isAncestor(ancestor, node, map) {
+    let current = node;
+    while (current && current.parent) {
+      if (current.parent === ancestor.id) return true;
+      current = map[current.parent];
+    }
+    return false;
   }
 
   function shiftSubtree(node, dy) {

@@ -297,6 +297,7 @@ const MINDMAP_DATA = {
       id: "Persyaratan Non-Fungsional",
       title: "Persyaratan Non-Fungsional",
       parent: "What is quality software",
+      color: "#34d399",
       detail: `
                 <p>menentukan bagaimana suatu sistem seharusnya bekerja. Persyaratan ini juga menentukan atribut kualitas yang dapat mencakup, misalnya, fitur pemulihan bencana, portabilitas, privasi, keamanan, dukungan, dan kegunaan </p>
               `,
@@ -305,6 +306,7 @@ const MINDMAP_DATA = {
       id: "Persyaratan Fungsional",
       title: "Persyaratan Fungsional",
       parent: "What is quality software",
+      color: "#34d399",
       detail: `
                 <p>berupa serangkaian perhitungan, detail teknis, pengolahan data, atau fungsi spesifik apa pun yang menentukan apa yang seharusnya dicapai atau dilakukan oleh perangkat lunak/sistem</p>
               `,
@@ -313,6 +315,7 @@ const MINDMAP_DATA = {
       id: "Standar Kualitas Perangkat Lunak",
       title: "Standar Kualitas Perangkat Lunak",
       parent: "What is quality software",
+      color: "#34d399",
       detail: `
                 <p>Standar kualitas perangkat lunak adalah serangkaian aturan dan pedoman yang digunakan untuk menilai dan memastikan bahwa perangkat lunak memenuhi kriteria kualitas tertentu. Model Consortium for Information & Software Quality (CISQ)</p>
                 <ul>
