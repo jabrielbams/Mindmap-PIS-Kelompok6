@@ -7,6 +7,7 @@ const MINDMAP_DATA = {
     "Jabriel Bamasena Javier Rahardjanto - 102022430030",
     "Ridanar Permana Putra - 102022400266",
   ],
+  repository: "https://github.com/jabrielbams/Mindmap-PIS-Kelompok6",
   nodes: [
     // ─── ROOT ────────────────────────────────────
     {

@@ -632,6 +632,7 @@
       "Anggota 3",
       "Anggota 4",
     ];
+    const repository = MINDMAP_DATA.repository;
 
     modalBadge.textContent = "Kelompok 6";
     modalBadge.style.background = "rgba(99,102,241,0.15)";
@@ -647,6 +648,9 @@
       </li>`;
     });
     html += "</ul>";
+    if (repository) {
+      html += `<p style="margin-top: 14px;"><strong>Repository:</strong> <a href="${repository}" target="_blank" rel="noopener noreferrer">${repository}</a></p>`;
+    }
 
     modalBody.innerHTML = html;
     modalOverlay.classList.add("active");
